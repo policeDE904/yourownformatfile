@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Custom File Format</title>
+</head>
+<body>
+    <h2>Create and Download Your Custom File</h2>
+    <form onsubmit="createFile(); return false;">
+        <p>Filename (include your extension): <input type="text" id="filename" value="myfile.custom" required></p>
+        <p>File Content:</p>
+        <textarea id="content" rows="10" cols="50" required>Enter your data here.</textarea>
+        <br><br>
+        <input type="submit" value="Create and Download File">
+    </form>
+
+    <script>
+        function createFile() {
+            const filename = document.getElementById('filename').value;
+            const content = document.getElementById('content').value;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            link.click();
+            URL.revokeObjectURL(link.href);
+        }
+    </script>
+</body>
+</html>
